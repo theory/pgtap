@@ -425,7 +425,7 @@ test/sql/build.sql: sql/pgtap.sql
 test/sql/create.sql test/sql/update.sql: pgtap-version-$(EXTVERSION)
 
 test/sql/%.sql: test/schedule/%.sql
-	@(echo '\unset ECHO'; echo '-- GENERATED FILE! DO NOT EDIT!'; echo "-- Original file: $<"; cat $< ) > $@
+	@(printf '%s\n' '\unset ECHO' '-- GENERATED FILE! DO NOT EDIT!' "-- Original file: $<"; cat $< ) > $@
 
 # Prior to 9.2, EXTRA_CLEAN just does rm -f, which obviously won't work with a directory.
 # TODO9.1: switch back to EXTRA_CLEAN when removing support for 9.1
